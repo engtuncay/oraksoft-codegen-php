@@ -57,7 +57,7 @@ class CgbCodegen
       //$sbTxCodeGen1->append(CgmFkbColClass::actGenClassByFkl($fkbList, $iCogSpecs, $iCogSpecsGenCol));
     }
     if ($lnClassType == 4) {
-      $sbTxCodeGen1->append("// $txLang FiMeta Class Generation - v$txVer \n");
+      $sbTxCodeGen1->append("// $txLang FicClass Class Generation - v$txVer \n");
       //$sbTxCodeGen1->append(CgmFiMetaClassV1::actGenFiMetaClassByFkl($fkbList, $iCogSpecs, $iCogSpecsGenCol));
     }
 

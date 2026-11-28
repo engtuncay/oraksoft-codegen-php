@@ -17,7 +17,7 @@ use Engtuncay\Phputils8\FiMetas\FimFtFieldType;
 use Engtuncay\Phputils8\FiMetas\FimQcFieldType;
 use Engtuncay\Phputils8\FiMetas\FimQcSpecFields;
 
-class CogJavaFiCol implements ICogGenClassCode
+class CogJavaFicClass implements ICogGenClassCode
 {
   public function genClassCode(FkbList $fkbList): string
   {
@@ -32,8 +32,8 @@ class CogJavaFiCol implements ICogGenClassCode
     $sbFiColMethodsFull = new FiStrbui();
 
     // content'ler (contentler şablonun içerisindeki content alanın yerleştirilecek içerik)
-    $sbGetTableColsContent = new FiStrbui();
-    $sbGetTableColsTransContent = new FiStrbui();
+    // $sbGetTableColsContent = new FiStrbui();
+    // $sbGetTableColsTransContent = new FiStrbui();
     $sbGetFclDtoContent = new FiStrbui();
     $sbGetFkfAllMethodContent = new FiStrbui();
     $sbGetFkfDefsMethodContent = new FiStrbui();
@@ -62,12 +62,12 @@ class CogJavaFiCol implements ICogGenClassCode
         continue;
       }
 
-
+      
       $this->processFiColsMethods($sbFiColMethodsFull, $fkbItem);
-      $this->processGetTableColsContent($sbGetTableColsContent, $fkbItem);
-      $this->processGetTableColsTransContent($sbGetTableColsTransContent, $fkbItem);
-      $this->processGetFkfDefsContent($sbGetFkfDefsMethodContent, $fkbItem);
-      $this->processGetFclDtoContent($sbGetFclDtoContent, $fkbItem);
+      //$this->processGetTableColsContent($sbGetTableColsContent, $fkbItem);
+      //$this->processGetTableColsTransContent($sbGetTableColsTransContent, $fkbItem);
+      //$this->processGetFkfDefsContent($sbGetFkfDefsMethodContent, $fkbItem);
+      //$this->processGetFclDtoContent($sbGetFclDtoContent, $fkbItem);
 
       // fkfAll Metod Content
       $txStMethodName = trim($iCogSpecs->checkMethodNameStd($fcTxFieldName));
@@ -77,10 +77,10 @@ class CogJavaFiCol implements ICogGenClassCode
     }
 
     // String
-    $txGetTableColsMetFull = FiTemplate::replaceParams($this->getTempGetTableColsMet(), Fkb::bui()->buiPut("ficListBody", $sbGetTableColsContent->toString()));
+    // $txGetTableColsMetFull = FiTemplate::replaceParams($this->getTempGetTableColsMet(), Fkb::bui()->buiPut("ficListBody", $sbGetTableColsContent->toString()));
 
     // String
-    $txGetTableColsTransMetFull = FiTemplate::replaceParams($this->getTempGetTableColsTransMet(), Fkb::bui()->buiPut("ficListBodyTrans", $sbGetTableColsTransContent->toString()));
+    // $txGetTableColsTransMetFull = FiTemplate::replaceParams($this->getTempGetTableColsTransMet(), Fkb::bui()->buiPut("ficListBodyTrans", $sbGetTableColsTransContent->toString()));
 
     $txGetFkfAllMetFull = FiTemplate::replaceParams($this->getTempGetFkfAllMet(), Fkb::bui()->buiPut("getFkbFieldsAllContent", $sbGetFkfAllMethodContent->toString()));
 
@@ -96,23 +96,23 @@ class CogJavaFiCol implements ICogGenClassCode
     //$tempGenFiColsExt = $iCogSpecsFiCol->getTemplateFiColsExtraListMethod();
 
     $sbClassContent->append("\n");
-    $sbClassContent->append($txGetTableColsMetFull);
-    $sbClassContent->append("\n\n");
-    $sbClassContent->append($txGetTableColsTransMetFull);
-    $sbClassContent->append("\n\n");
+    // $sbClassContent->append($txGetTableColsMetFull);
+    // $sbClassContent->append("\n\n");
+    // $sbClassContent->append($txGetTableColsTransMetFull);
+    // $sbClassContent->append("\n\n");
     $sbClassContent->append($sbFiColMethodsFull->toString());
     $sbClassContent->append("\n");
     $sbClassContent->append($txGetFkfAllMetFull);
     $sbClassContent->append("\n\n");
-    $sbClassContent->append($txGetFclDtoMetFull);
-    $sbClassContent->append("\n\n");
-    $sbClassContent->append($txGetFkfDefsMetFull);
-
+    // $sbClassContent->append($txGetFclDtoMetFull);
+    // $sbClassContent->append("\n\n");
+    // $sbClassContent->append($txGetFkfDefsMetFull);
+    
     //$sbClassBody->append("\n")->append($txResGenTableColsMethodExtra)->append("\n");
 
     // Class Şablonu Uygulaması
-    $classPref = "Fec";
-
+    $classPref = "Fic";
+    
     // String
     $txEntityName = $fkbList->get(0)?->getValueByFiCol(FicFiCol::fcTxEntityName());
     $txTablePrefix = $fkbList->get(0)?->getValueByFiCol(FicFiCol::fcTxPrefix());
@@ -144,95 +144,8 @@ class CogJavaFiCol implements ICogGenClassCode
    */
   public function processFiColMethodContent(Fkb $fkbItem): FiStrbui
   {
-    //StringBuilder
-    $sbFiColMethodContent = new FiStrbui(); // new StringBuilder();
-
-    //String
-    //$fieldType = FiCodeGen::convertExcelTypeToOzColType($fiCol->getTosOrEmpty(FicMeta::fcTxFieldType()));
-
-    $fcTxHeader = $fkbItem->getFicVal(FicFiCol::fcTxHeader());
-    if ($fcTxHeader != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcTxHeader(\"%s\");\n", $fcTxHeader));
-    }
-
-    $fcTxFieldType = $fkbItem->getFicVal(FicFiCol::fcTxFieldType());
-    if ($fcTxFieldType != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcTxFieldType(\"%s\");\n", $fcTxFieldType));
-    }
-
-    $fcTxDbField = $fkbItem->getFicVal(FicFiCol::fcTxDbField());
-    if ($fcTxDbField != null) {
-      $sbFiColMethodContent->append(" fiCol.setFcTxDbField(\"$fcTxDbField\");\n");
-    }
-
-    $fcTxIdType = $fkbItem->getFicVal(FicFiCol::fcTxIdType());
-    if ($fcTxIdType != null) {
-      if ($fcTxIdType == "auto") {
-        $sbFiColMethodContent->append(" fiCol.setFcTxIdType(FimFcIdTypes.auto().getTxKey());\n");
-      } else {
-        $sbFiColMethodContent->append(" fiCol.setFcTxIdType(\"$fcTxIdType\");\n");
-      }
-    }
-
-    $fcBoTransient = $fkbItem->getFicValAsBool(FicFiCol::fcBoTransient());
-    if ($fcBoTransient) {
-      $sbFiColMethodContent->append("  fiCol.setFcBoTransient(true);\n");
-    }
-
-    $fcLnLength = $fkbItem->getFicValAsInt(FicFiCol::fcLnLength());
-    if ($fcLnLength != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcLnLength(%s);\n", $fcLnLength));
-    }
-
-    $fcLnPrecision = $fkbItem->getFicValAsInt(FicFiCol::fcLnPrecision());
-    if ($fcLnPrecision != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcLnPrecision(%s);\n", $fcLnPrecision));
-    }
-
-    $fcLnScale = $fkbItem->getFicValAsInt(FicFiCol::fcLnScale());
-    if ($fcLnScale != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcLnScale(%s);\n", $fcLnScale));
-    }
-
-    $fcLnId = $fkbItem->getFicValAsInt(FicFiCol::fcLnId());
-    if ($fcLnId != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcLnId(%s);\n", $fcLnId));
-    }
-
-    if (FiBool::isFalse($fkbItem->getFicValAsBool(FicFiCol::fcBoNullable()))) {
-      $sbFiColMethodContent->append("  fiCol.setFcBoNullable(false);\n");
-    }
-
-    $fcTxUid = $fkbItem->getFicVal(FicFiCol::fcTxUid());
-    if ($fcTxUid != null) {
-      $sbFiColMethodContent->append(sprintf("  fiCol.setFcTxUid(\"%s\");\n", $fcTxUid));
-    }
-
-    $fcBoUnique = $fkbItem->getFicValAsBool(FicFiCol::fcBoUnique());
-    if ($fcBoUnique) {
-      $sbFiColMethodContent->append("  fiCol.setFcBoUnique(true);\n");
-    }
-
-    //
-    //        if (FiBool.isTrue(fiCol.getFcBoUniqGro1())) {
-    //          sbFiColMethodBody.append("\tfiCol.fcBoUniqGro1 = true;\n");
-    //        }
-    //
-    //        if (FiBool.isTrue(fiCol.getFcBoUtfSupport())) {
-    //          sbFiColMethodBody.append("\tfiCol.fcBoUtfSupport = true;\n");
-    //        }
-    //
-    //        if (!FiString.isEmpty(fiCol.getFcTxDefValue())) {
-    //          sbFiColMethodBody.append(String.format("\tfiCol.fcTxDefValue = \"%s\";\n", fiCol.getFcTxDefValue()));
-    //        }
-    //
-    //        if (FiBool.isTrue(fiCol.getBoFilterLike())) {
-    //          sbFiColMethodBody.append("\tfiCol.fcBoFilterLike = true;\n");
-    //        }
-    //
-    //        // fcTxCollation	fcTxTypeName
-
-    return $sbFiColMethodContent;
+    $cogJavaFecClass = new CogJavaFecClass();
+    return $cogJavaFecClass->processFiColMethodContent($fkbItem);
   }
 
 
@@ -254,14 +167,10 @@ import ozpasyazilim.utils.table.FiCol;
 import ozpasyazilim.utils.table.FicList;
 import ozpasyazilim.utils.datatypes.Fkf;
 import ozpasyazilim.utils.fidborm.AbsFecTable;
-import ozpasyazilim.utils.metadata.fimCodegen.FimFcIdTypes;
-      
-public class {{classPref}}{{entityName}} extends AbsFecTable
-{
 
-  public static {{classPref}}{{entityName}} bui() {
-    return new {{classPref}}{{entityName}}();
-  }
+// fic __ver4
+public class {{classPref}}{{entityName}}
+{
 
 {{classContent}}
 
@@ -275,7 +184,7 @@ EOD;
   public function getTempFiColMethod(): string
   {
     return <<<EOD
-public FiCol {{fieldMethodName}}()
+public static FiCol {{fieldMethodName}}()
 {
   FiCol fiCol = new FiCol("{{fieldName}}");
 {{colMethodBody}}
@@ -284,37 +193,6 @@ public FiCol {{fieldMethodName}}()
 EOD;
   }
 
-  /**
-   * @return string
-   */
-  public function getTempGetTableColsTransMet(): string
-  {
-    return <<<EOD
-public FicList getTableColsTrans() {
-  FicList ficList = new FicList();
-  
-  {{ficListBodyTrans}}
-  
-  return ficList;
-}
-EOD;
-  }
-
-  /**
-   * @return string
-   */
-  public function getTempGetTableColsMet(): string
-  {
-    return <<<EOD
-public FicList getTableCols() {
-  FicList ficList = new FicList();
-
-  {{ficListBody}}
-
-  return ficList;
-}
-EOD;
-  }
 
   /**
    * @param FiStrbui $sbFclListBody
@@ -473,40 +351,6 @@ EOD;
     $txFiColMethod = FiTemplate::replaceParams($tempFiColMethod, $fkbFicMetParams);
 
     $sbContent->append($txFiColMethod)->append("\n\n");
-  }
-
-  public function processGetFclDtoContent(FiStrbui $sbContent, Fkb  $fkbItem): void
-  {
-    $fcTxFieldName = trim($fkbItem->getFimValue(FimFiCol::fcTxFieldName()));
-    //$fcTxFieldType = $fkbItem->getFimValue(FimFiCol::fcTxFieldType());
-
-    $tfcBoDto = $fkbItem->getValueAsBoolByFiCol(FicFiCol::tfcBoDto());
-    if ($tfcBoDto) {
-      $iCogSpecs = $this->getCogSpecs();
-      $txStdMethodName = $iCogSpecs->checkMethodNameStd($fcTxFieldName);
-      $sbContent->append("ficList.addFic({$txStdMethodName}());\n");
-    }
-  }
-
-  public function processGetFkfDefsContent(FiStrbui $sbGetFkbDdFields, Fkb  $fkbItem): void
-  {
-    $fcTxFieldName = trim($fkbItem->getFimValue(FimFiCol::fcTxFieldName()));
-    $fcTxFieldType = $fkbItem->getFimValue(FimFiCol::fcTxFieldType());
-
-    if (
-      FiString::any(
-        $fcTxFieldName,
-        FimQcSpecFields::qcfTxSqTableName()->getTxKey()
-      ) ||
-      FiString::any(
-        $fcTxFieldType,
-        FimQcFieldType::sq_unique()->getTxKey()
-      )
-    ) {
-      $iCogSpecs = new CogSpecsJava();
-      $stMethodName = $iCogSpecs->checkMethodNameStd($fcTxFieldName);
-      $sbGetFkbDdFields->append("fkf.addFic({$stMethodName}());\n");
-    }
   }
 
   public function getCogSpecs()

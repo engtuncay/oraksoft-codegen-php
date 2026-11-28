@@ -2,7 +2,7 @@
   "copyDepsModulesToCopy": [
     {
       "name": "notiflix",
-      "file": "dist/notiflix-3.2.8.min.js"
+      "file": "dist/notiflix-aio-3.3.0.min.js"
     },
     {
       "name": "bootstrap-icons",

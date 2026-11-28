@@ -15,8 +15,8 @@ use Codegen\Modals\CogCSharpFiCol;
 use Codegen\Modals\CogCsharpFiMeta;
 use Codegen\Modals\CogCSharpFkbCol;
 use Codegen\Modals\CogSpecsJava;
-use Codegen\Modals\CogJavaFiCol;
-use Codegen\Modals\CogJavaFiCol2;
+use Codegen\Modals\CogJavaFecClass;
+use Codegen\Modals\CogJavaFicClass;
 use Codegen\Modals\CogJavaFiMeta;
 use Codegen\Modals\CogJavaFkbCol;
 use Codegen\Modals\CogSpecsJs;
@@ -159,6 +159,7 @@ class Api extends ResourceController
 
     // $fdrData = CgbCodegen::convertFileToFkbList($uploadedFile);
     // $fkbListData = $fdrData->getFkbListInit();
+    // MEDFIX fkblist meta'dan almalı
     $fkbListData = session()->get('fkblist');
 
     /** @var Fkb $fkbEntityToFkbList */
@@ -204,10 +205,10 @@ class Api extends ResourceController
     if ($selPhp == 3) $cogGenCode = new CogPhpFkbCol();
 
     //---- Java
-    if ($selJava == 1) $cogGenCode = new CogJavaFiCol();
+    if ($selJava == 1) $cogGenCode = new CogJavaFecClass();
     if ($selJava == 2) $cogGenCode = new CogJavaFiMeta();
     if ($selJava == 3) $cogGenCode = new CogJavaFkbCol();
-    if ($selJava == 4) $cogGenCode = new CogJavaFiCol2();
+    if ($selJava == 4) $cogGenCode = new CogJavaFicClass();
 
     //---- Typescript
     if ($selTs == 3) $cogGenCode = new CogTsFkbCol();

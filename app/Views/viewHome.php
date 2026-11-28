@@ -31,6 +31,7 @@ $fkbData = new Fkb($data);
   <link rel="stylesheet" href="<?= base_url('output.css') ?>">
   <link rel="stylesheet" href="<?= base_url('orak_modules/bootstrap-icons/bootstrap-icons.min.css') ?>">
   <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  <script src="<?= base_url('orak_modules/notiflix/notiflix-aio-3.3.0.min.js') ?>"></script>
 
   <style>
     .fibody {
@@ -135,6 +136,7 @@ $fkbData = new Fkb($data);
                   <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition" onclick="ocg.actGenCode(event)">Generate Code</button>
                   <button class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition" onclick="ocg.actExecCommand(event)">Exec Command</button>
                   <button class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition" onclick="ocg.actExecSql(event)">Exec Sql</button>
+                  <button class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition" onclick="ocg.actTest(event)">Test</button>
                 </div>
 
                 <!-- Db Active - Password Panel -->
@@ -237,7 +239,7 @@ $fkbData = new Fkb($data);
   </script>
 
   <script type="module" src="<?= base_url('js/main.js?v=261109') ?>"></script>
-  <script type="module" src="<?= base_url('js/viewHome.js?v=261109') ?>"></script>
+  <script type="module" src="<?= base_url('js/viewHome.js?v=261114_1') ?>"></script>
 
 </body>
 

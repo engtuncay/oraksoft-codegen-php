@@ -1,6 +1,8 @@
+//import Notiflix from "notiflix";
 import { Fkb, FiMeta, fiPostFormData, fiPostJson, testOrakSoftUi } from "../orak_modules/orak-util-js/orak-util-js.js";
 import { FimCdgMssqlOpts } from "./ocgmeta/FimCdgMssqlOpts.js";
 import { FimOsfFdr } from "./ocgmeta/FimOsfFdr.js";
+
 
 viewHomeInit();
 
@@ -75,6 +77,7 @@ export function viewHomeInit() {
 
   let eleSelJava = document.getElementById("selJava");
   addFiClassOptsToElem(eleSelJava);
+  addOption(eleSelJava, "4", "FiCol Class (FicClass)");
 
   let eleSelSql = document.getElementById("selSql");
   addOption(eleSelSql, txIdSeciniz, "Select");
@@ -286,8 +289,17 @@ class Ocg {
       });
   }
 
+  static actTest(event) {
+
+    event.preventDefault();
+
+    console.log("actNotiflixTest method called");
+
+    Notiflix.Notify.success('This is a Notiflix test message!');
+  }
+
 
 }
 
-// window.objs nesnesi yoksa oluştur
+// window.ocg nesnesi yoksa oluştur
 window.ocg = window.ocg || Ocg;

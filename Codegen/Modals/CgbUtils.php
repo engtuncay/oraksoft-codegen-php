@@ -1,4 +1,5 @@
 <?php
+
 namespace Codegen\Modals;
 
 use Engtuncay\Phputils8\FiCores\FiString;
@@ -196,6 +197,22 @@ class CgbUtils
     }
   }
 
+  public static function convertToFirstCaseLower(string|null $fieldName): string
+  {
+    // Başlangıçta eğer fieldName boşsa direkt döndür
+    if (FiString::isEmpty($fieldName)) return "";
+
+    return lcfirst($fieldName);
+  }
+
+  public static function convertToFirstCaseUpper(string|null $fieldName): string
+  {
+    // Başlangıçta eğer fieldName boşsa direkt döndür
+    if (FiString::isEmpty($fieldName)) return "";
+
+    return ucfirst($fieldName);
+  }
+
   /**
    * @param mixed $sourceFile
    * @return Fdr
@@ -264,10 +281,8 @@ class CgbUtils
   }
 
   public static function prepFieldName(string|null $fieldName)
-	{
+  {
     if (FiString::isEmpty($fieldName)) return "";
-		return trim($fieldName);
-	}
-
-
+    return trim($fieldName);
+  }
 }
